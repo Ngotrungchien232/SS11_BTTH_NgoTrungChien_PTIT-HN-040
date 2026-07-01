@@ -1,0 +1,129 @@
+================================================================================
+LỊCH SỬ CÁC CÂU LỆNH PROMPT (PROMPTS HISTORY)
+Dự án: Xây Dựng Mạng Xã Hội Nội Bộ TechCorp
+Họ và tên: Ngô Trung Chiến
+Mã sinh viên: PTIT-HN-040
+Môn học: IT206 – Ứng dụng AI trong Lập trình
+================================================================================
+
+Dưới đây ghi chép lại các câu lệnh Prompt (được định dạng theo cấu trúc 5 thành phần: 
+Role, Task, Context, Constraint, Format) đã được sử dụng xuyên suốt quá trình thiết kế, 
+tài liệu hóa, kiểm thử và tái cấu trúc hệ thống.
+
+---
+
+### PHẦN 1: PROMPT KHỞI TẠO MÃ NGUỒN VÀ LOGIC CƠ BẢN (CREATION PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một Senior TypeScript Developer kiêm Solution Architect.
+Nhiệm vụ: Hãy khởi tạo cấu trúc các lớp (Class) và một Service cho hệ thống Mạng xã hội nội bộ tập đoàn TechCorp gồm:
+  1. Class User: id, displayName, email, role (EMPLOYEE/ADMIN/MANAGER), createdAt, và danh sách những người bị chặn (blockedUserIds).
+  2. Class Comment: id, authorId, content, createdAt, isDeleted (soft delete).
+  3. Class Post: id, authorId, content, createdAt, danh sách likes (likedByUserIds), danh sách comments (comments), isDeleted.
+  4. Class SocialNetworkService: Chứa danh sách users, posts. Cung cấp các phương thức: createPost(), likePost(), addComment(), blockUser().
+
+Ràng buộc kỹ thuật:
+  - Viết hoàn toàn bằng TypeScript (ES6).
+  - Áp dụng các nguyên tắc Clean Code (Single Responsibility, Separation of Concerns).
+  - Tách các Class thành các file riêng biệt trong thư mục src/models/ và src/services/.
+  - Thao tác likePost(userId, postId) phải là toggle: chưa thích thì thích, đã thích thì hủy thích.
+
+Định dạng đầu ra:
+  - Trả về mã nguồn của từng file riêng biệt đặt trong các code block tương ứng.
+```
+
+---
+
+### PHẦN 2: PROMPT TẠO TÀI LIỆU KỸ THUẬT (DOCSTRING PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một Technical Writer kiêm Senior Developer.
+Nhiệm vụ: Hãy sinh tài liệu JSDoc/TSDoc hoàn chỉnh bằng tiếng Việt cho tất cả các class, thuộc tính và phương thức đã tạo ở Phần 1.
+Ràng buộc:
+  - JSDoc phải tuân thủ chuẩn của Oracle/TypeScript.
+  - Phải có đầy đủ các thẻ: @param, @returns, @throws (nếu có ngoại lệ), @example (ví dụ sử dụng mẫu).
+  - Mô tả rõ ý nghĩa nghiệp vụ (Business logic) của từng phương thức chứ không chỉ giải thích cú pháp code thô.
+Định dạng đầu ra:
+  - Cập nhật trực tiếp vào mã nguồn đã viết ở Phần 1.
+```
+
+---
+
+### PHẦN 3: PROMPT GIẢI THÍCH LUỒNG NGHIỆP VỤ BÌNH LUẬN (LOGIC EXPLANATION PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một AI Solution Architect.
+Nhiệm vụ: Hãy tạo một tài liệu giải thích chi tiết luồng xử lý (workflow) của chức năng:
+  "Một nhân viên đăng bình luận (comment) vào bài viết của đồng nghiệp thì hệ thống cập nhật dữ liệu như thế nào?"
+Ràng buộc:
+  - Giải thích rõ các bước xác thực người dùng, kiểm tra trạng thái bài viết, kiểm tra quan hệ chặn (block).
+  - Thể hiện sơ đồ xử lý bằng Mermaid Sequence Diagram.
+  - Phân tích dưới góc độ cấu trúc dữ liệu (Map, Array) và hiệu suất xử lý trên RAM (In-Memory).
+Định dạng đầu ra:
+  - Một file Markdown hoàn chỉnh tên là Logic_Explanation.md.
+```
+
+---
+
+### PHẦN 4: PROMPT TẠO BỘ UNIT TEST CHO CHỨC NĂNG LIKE (TEST CASE PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một Senior QA Automation Engineer.
+Nhiệm vụ: Viết bộ Unit Test hoàn chỉnh sử dụng Jest cho phương thức likePost() của SocialNetworkService.ts.
+Ràng buộc:
+  - Phải kiểm thử đầy đủ 5 kịch bản quan trọng sau:
+    1. Like bài viết thành công (lượt thích tăng từ 0 lên 1).
+    2. Bỏ thích (Un-like) thành công khi người dùng click thích lần thứ hai (lượt thích giảm từ 1 về 0).
+    3. Trả về ngoại lệ (throw Error) khi người dùng cố tình like một bài viết đã bị xóa mềm (isDeleted = true).
+    4. Trả về ngoại lệ khi người dùng cố tình like bài viết của người đã chặn mình (Blocked relation).
+    5. Kiểm tra phân quyền: Đảm bảo Admin không thể bị chặn và vẫn like được bài viết của người đã cố tình chặn Admin.
+  - Tuân thủ cấu trúc Arrange - Act - Assert trong mỗi test case.
+Định dạng đầu ra:
+  - Mã nguồn TypeScript của file test đặt trong code block có nhãn "typescript".
+```
+
+---
+
+### PHẦN 5: PROMPT TẠO DỮ LIỆU GIẢ LẬP (MOCK DATA PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một Test Data Engineer.
+Nhiệm vụ: Hãy sinh một file dữ liệu giả lập mock_data.json chứa:
+  - 10 người dùng (gồm cả EMPLOYEE, ADMIN, MANAGER) với thông tin email và displayName thực tế của Việt Nam.
+  - 5 bài viết (được viết bởi các người dùng khác nhau, có 1 bài đã bị xóa mềm).
+  - 10 bình luận (gồm các cuộc hội thoại tương tác qua lại, tag tên người dùng @user).
+Ràng buộc:
+  - Cấu trúc JSON phải nhất quán với các class Model đã định nghĩa.
+  - Các khóa ngoại (userId, postId, authorId) phải liên kết chính xác, không có dữ liệu mồ côi (orphan).
+  - Giá trị timestamp (createdAt) phải hợp lý theo dòng thời gian thực tế.
+Định dạng đầu ra:
+  - JSON hợp lệ nằm trong code block.
+```
+
+---
+
+### PHẦN 6: PROMPT TÁI CẤU TRÚC LOGIC CHẶN NGƯỜI DÙNG (REFACTOR PROMPT)
+
+**Prompt:**
+```text
+Vai trò: Bạn là một Principal Security Engineer kiêm Tech Lead.
+Nhiệm vụ: Phân tích phương thức blockUser(actorId, targetId) trong SocialNetworkService.ts và tiến hành tái cấu trúc tối ưu.
+
+Điểm yếu của phiên bản cũ cần sửa đổi:
+  - Danh sách chặn đang lưu dưới dạng Array<string> dẫn đến việc tìm kiếm `indexOf/includes` tốn chi phí O(n) khi danh sách lớn.
+  - Chưa có kiểm tra bảo mật Role-based Access Control (RBAC): Nhân viên thường không được phép chặn Admin hoặc Manager để đảm bảo tính năng giám sát nội bộ của ban quản trị.
+  - Chưa xử lý trường hợp người dùng tự chặn chính mình.
+
+Yêu cầu tái cấu trúc:
+  1. Chuyển đổi cấu trúc lưu trữ danh sách chặn sang Set<string> để tối ưu tốc độ lookup về O(1).
+  2. Bổ sung check logic: Nếu người bị chặn có Role là ADMIN hoặc MANAGER, và người thực hiện chặn chỉ có Role là EMPLOYEE thì từ chối chặn và trả về thông báo lỗi phân quyền cụ thể.
+  3. Bổ sung check logic: Ném lỗi nếu actorId === targetId.
+
+Định dạng đầu ra:
+  - Đoạn code Java/TypeScript sau refactor kèm giải thích các điểm cải tiến hiệu suất và bảo mật.
+```

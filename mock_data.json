@@ -1,0 +1,208 @@
+{
+  "users": [
+    {
+      "id": "user_001",
+      "displayName": "Ngô Trung Chiến",
+      "email": "chien.nt@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:00:00.000Z",
+      "blockedUserIds": ["user_008"]
+    },
+    {
+      "id": "user_002",
+      "displayName": "Trần Thu Hà",
+      "email": "ha.tt@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:05:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_003",
+      "displayName": "Nguyễn Minh Đức",
+      "email": "duc.nm@techcorp.com",
+      "role": "ADMIN",
+      "createdAt": "2026-07-01T07:30:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_004",
+      "displayName": "Phạm Lan Anh",
+      "email": "anh.pl@techcorp.com",
+      "role": "MANAGER",
+      "createdAt": "2026-07-01T07:45:00.000Z",
+      "blockedUserIds": ["user_010"]
+    },
+    {
+      "id": "user_005",
+      "displayName": "Lê Hoàng Nam",
+      "email": "nam.lh@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:10:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_006",
+      "displayName": "Vũ Khánh Linh",
+      "email": "linh.vk@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:15:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_007",
+      "displayName": "Đỗ Gia Huy",
+      "email": "huy.dg@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:20:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_008",
+      "displayName": "Hoàng Ngọc Mai",
+      "email": "mai.hn@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:25:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_009",
+      "displayName": "Bùi Quốc Anh",
+      "email": "anh.bq@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:30:00.000Z",
+      "blockedUserIds": []
+    },
+    {
+      "id": "user_010",
+      "displayName": "Nguyễn Thùy Chi",
+      "email": "chi.nt@techcorp.com",
+      "role": "EMPLOYEE",
+      "createdAt": "2026-07-01T08:35:00.000Z",
+      "blockedUserIds": []
+    }
+  ],
+  "posts": [
+    {
+      "id": "post_001",
+      "authorId": "user_001",
+      "content": "Chào mừng ngày hội thể thao nội bộ TechCorp Sports Day 2026! Mọi người chuẩn bị đăng ký chưa?",
+      "createdAt": "2026-07-01T09:00:00.000Z",
+      "likedByUserIds": ["user_002", "user_003", "user_005"],
+      "isDeleted": false
+    },
+    {
+      "id": "post_002",
+      "authorId": "user_003",
+      "content": "Thông báo: Tập đoàn sẽ tổ chức buổi diễn tập PCCC vào sáng Thứ 6 này tại sảnh chính tòa nhà.",
+      "createdAt": "2026-07-01T09:15:00.000Z",
+      "likedByUserIds": ["user_001", "user_004"],
+      "isDeleted": false
+    },
+    {
+      "id": "post_003",
+      "authorId": "user_004",
+      "content": "Chúc mừng phòng dự án R&D đã hoàn thành vượt tiến độ cột mốc quý 2! Rất tự hào về các bạn.",
+      "createdAt": "2026-07-01T09:30:00.000Z",
+      "likedByUserIds": ["user_001", "user_002", "user_005", "user_006", "user_007"],
+      "isDeleted": false
+    },
+    {
+      "id": "post_004",
+      "authorId": "user_008",
+      "content": "Có ai rủ rê đi ăn trưa khu vực Cầu Giấy không nhỉ? Hôm nay thèm bún đậu quá.",
+      "createdAt": "2026-07-01T09:45:00.000Z",
+      "likedByUserIds": ["user_009"],
+      "isDeleted": false
+    },
+    {
+      "id": "post_005",
+      "authorId": "user_002",
+      "content": "Đây là bài đăng nháp của Hà để thử nghiệm tính năng xóa mềm.",
+      "createdAt": "2026-07-01T10:00:00.000Z",
+      "likedByUserIds": [],
+      "isDeleted": true
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment_001",
+      "postId": "post_001",
+      "authorId": "user_002",
+      "content": "Em đăng ký chạy 5km rồi nha anh Chiến ơi!",
+      "createdAt": "2026-07-01T09:02:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_002",
+      "postId": "post_001",
+      "authorId": "user_005",
+      "content": "Năm nay có giải bóng đá nam nữa không anh?",
+      "createdAt": "2026-07-01T09:05:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_003",
+      "postId": "post_001",
+      "authorId": "user_001",
+      "content": "@user_005 Có em nhé, điều lệ giải bóng đá sẽ được gửi qua email chiều nay.",
+      "createdAt": "2026-07-01T09:07:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_004",
+      "postId": "post_002",
+      "authorId": "user_001",
+      "content": "Đã nhận thông tin từ Admin, team HN1 sẽ tham gia đầy đủ.",
+      "createdAt": "2026-07-01T09:20:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_005",
+      "postId": "post_003",
+      "authorId": "user_005",
+      "content": "Cảm ơn chị Lan Anh và ban giám đốc đã luôn hỗ trợ team R&D nhiệt tình!",
+      "createdAt": "2026-07-01T09:35:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_006",
+      "postId": "post_003",
+      "authorId": "user_006",
+      "content": "Tuyệt vời quá cả nhà ơi! Liên hoan thôi!",
+      "createdAt": "2026-07-01T09:37:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_007",
+      "postId": "post_004",
+      "authorId": "user_009",
+      "content": "Đi thôi chị ơi, có quán bún đậu ngon lắm gần công ty mình nè.",
+      "createdAt": "2026-07-01T09:50:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_008",
+      "postId": "post_004",
+      "authorId": "user_008",
+      "content": "@user_009 Chờ chút, 12h xuất phát nha Quốc Anh.",
+      "createdAt": "2026-07-01T09:52:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_009",
+      "postId": "post_003",
+      "authorId": "user_010",
+      "content": "Chúc mừng team R&D! Rất đáng ngưỡng mộ.",
+      "createdAt": "2026-07-01T09:40:00.000Z",
+      "isDeleted": false
+    },
+    {
+      "id": "comment_010",
+      "postId": "post_003",
+      "authorId": "user_007",
+      "content": "Nỗ lực xứng đáng của anh em!",
+      "createdAt": "2026-07-01T09:42:00.000Z",
+      "isDeleted": false
+    }
+  ]
+}
